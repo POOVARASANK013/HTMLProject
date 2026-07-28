@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #4a89a9;
+        }
+
+        .container {
+            width: 550px;
+            padding: 40px 20px;
+            border: 10px solid rgb(14, 14, 14);
+            border-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            background: rgb(115, 107, 151);
+        }
+
+        h2 {
+            color: white;
+        }
+
+        .currency-box {
+            width: 450px;
+            height: 60px;
+            border: 5px solid rgb(70, 115, 86);
+            border-radius: 100px;
+            overflow: hidden;
+            display: flex;
+            background: white;
+        }
+
+        .currency-box input {
+            width: 50%;
+            border: none;
+            border-right: 3px solid black;
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+        }
+
+        .currency-box select {
+            width: 50%;
+            border: none;
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+            background: rgb(242, 238, 241);
+            cursor: pointer;
+        }
+
+        button {
+            width: 220px;
+            height: 50px;
+            background: #007bff;
+            color: rgb(241, 231, 231);
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Currency Converter</h2>
+
+    <div class="currency-box">
+        <input type="number" id="amount" placeholder="Enter Amount">
+
+        <select id="from">
+            <option value="">From</option>
+            <option value="INR">Indian Rupee</option>
+            <option value="USD">US Dollar</option>
+            <option value="GBP">British</option>
+            <option value="JPY">Japanese</option>
+            <option value="EUR">Euro</option>
+        </select>
+    </div>
+
+    <div class="currency-box">
+        <input type="text" id="result" placeholder="Result" readonly>
+
+        <select id="to">
+            <option value="">To</option>
+            <option value="INR">Indian Rupee</option>
+            <option value="USD">US Dollar</option>
+            <option value="GBP">British</option>
+            <option value="JPY">Japanese</option>
+            <option value="EUR">Euro</option>
+        </select>
+    </div>
+
+    <button id="convertBtn">Convert</button>
+</div>
+
+<script>
+    const rates = {
+        USD: 1,
+        INR: 83.20,
+        EUR: 0.92,
+        GBP: 0.79,
+        JPY: 156.80
+    };
+
+    const amount = document.getElementById("amount");
+    const from = document.getElementById("from");
+    const to = document.getElementById("to");
+    const result = document.getElementById("result");
+    const button = document.getElementById("convertBtn");
+    button.addEventListener("click", convertCurrency);
+    function convertCurrency() {
+        const amt = parseFloat(amount.value);
+        const fromCurrency = from.value;
+        const toCurrency = to.value;
+        if (isNaN(amt) || amt <= 0) {
+            result.value = "Enter a valid amount";
+            result.style.color = "red";
+            return;
+        }
+        if (!rates[fromCurrency] || !rates[toCurrency]) {
+            result.value = "Select both currencies";
+            result.style.color = "red";
+            return;
+        }
+        const usdAmount = amt / rates[fromCurrency];
+        const convertedAmount = usdAmount * rates[toCurrency];
+        result.value = `${convertedAmount.toFixed(2)} ${toCurrency}`;
+        result.style.color = "green";
+    }
+</script>
+
+</body>
+</html>
